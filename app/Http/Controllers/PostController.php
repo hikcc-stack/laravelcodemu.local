@@ -11,7 +11,9 @@ class PostController extends Controller
     // Введение в объект ответа Response в Laravel
     public function show()
     {
-        return view('post');
+        $post = Post::first();
+        return view('post', ['post' => $post]);
+        //return view('post');
         //return 'text';
 
     }
@@ -336,7 +338,7 @@ class PostController extends Controller
 
     // Введение в куки в Laravel
     // Куки хранятся на устройстве пользователя, а данные в сессии хранятся на сервере
-
+    //27
     public function setOneCookie()
     {
         return response('theme установлена')
@@ -349,4 +351,5 @@ class PostController extends Controller
             ->cookie('theme', 'dark', 60)
             ->cookie('lang', 'ru', 60);
     }
+
 }

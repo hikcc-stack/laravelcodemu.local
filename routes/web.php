@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\MainController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
@@ -69,5 +70,12 @@ Route::get('/session/array', [PostController::class, 'sessionArray']);
 Route::get('/session/helper', [PostController::class, 'sessionHelper']);
 Route::get('/cookie/set1', [PostController::class, 'setOneCookie']);
 Route::get('/cookie/set2', [PostController::class, 'setTwoCookies']);
+
+Route::get('/main', [MainController::class, 'get']);
+Route::post('/main/post', [MainController::class, 'storePost'])->name('main.post.store');
+Route::post('/main/user', [MainController::class, 'storeUser'])->name('main.user.store');
+Route::get('/main/user/{id}/edit', [MainController::class, 'edit'])->name('main.user.edit');
+Route::post('/main/user/{id}/update', [MainController::class, 'updateUser'])->name('main.user.update');;
+Route::delete('/main/user/{id}/delete', [MainController::class, 'destroyUser'])->name('main.user.delete');
 
 
