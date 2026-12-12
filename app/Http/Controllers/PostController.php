@@ -5,9 +5,10 @@ use App\Models\Post;
 use App\Models\User;
 use Illuminate\Http\Response;
 use Illuminate\Http\Request;
-
+use App\Models\Worker;
 class PostController extends Controller
 {
+    //поиск поста по id
     // Введение в объект ответа Response в Laravel
     public function show()
     {
@@ -125,6 +126,15 @@ class PostController extends Controller
         }
         return view('user', ['user' => $user]);
     }
+    public function showWorker($slug)
+    {
+        $worker = Worker::where('slug', $slug)->first();
+        if (!$worker) {
+            abort(404, 'worker not found');
+        }
+        return view('worker', ['worker' => $worker]);
+    }
+
 
     //Введение в редиректы в Laravel
 
@@ -166,7 +176,10 @@ class PostController extends Controller
     public function create()
     {
         // return redirect()->route('post', ['id' => 1]);
-        return to_route('post', ['id' => 1]);
+        //return to_route('post', ['id' => 1]);
+        //45
+        //return to_route('posts.index');
+        //return to_route('posts.show', ['id' => 1]);
     }
 
     public function show3($id)
@@ -350,6 +363,11 @@ class PostController extends Controller
         return response('Две куки установлены')
             ->cookie('theme', 'dark', 60)
             ->cookie('lang', 'ru', 60);
+    }
+    public function helperRoute()
+    {
+        $url = route('posts.index');
+        dump($url);
     }
 
 }

@@ -105,6 +105,77 @@
     <h4>36 Одноразовость flash-сообщений</h4>
     <p>после обновления странице сообщение, которое выводилось после создания юзера или поста пропало</p>
     <h4>38 Практика на flash</h4>
-
+    <h4>39 Введение в генерацию URL</h4>
+    <p>потому что при наличии множества строк и при изменении маршрута придётся искать все вхождения чтобы ничего не сломать</p>
+    <p>именованный маршрут products</p>
+    <p>Route::get('/products', [ProductController::class, 'index'])->name('products.index')</p>
+    <h4>41 хелпер route в laravel</h4>
+    <a href="{{route('home')}}">home</a>
+    <a href="{{route('about')}}">about</a>
+    @dump($url)
+    <h4>42 Проверка имени маршрута laravel</h4>
+    @dump($contactUrl)
+    @if (Route::has('about'))
+        <a href="{{route('about')}}">about</a>
+    @endif
+    <h4>43 параметры route laravel</h4>
+    <a href="{{route('posts.show', ['id' => 5])}}">post 5</a>
+    <a href="{{route('posts.show', ['id'=> $post->id])}}">
+        {{$post -> title}}
+    </a>
+    <a href="{{route('posts.show', ['id' => 5])}}">post 5</a>
+    <a href="{{route('showUser', ['id' => 10])}}">user 10</a>
+    @foreach ($workers as $worker)
+        <a href="{{ route('worker.show', ['slug' => $worker->slug]) }}">
+            {{ $worker->name }}
+        </a>
+    @endforeach
+    <h4>44 хелпер url</h4>
+    @dump($url1)
+    <a href="{{url('/about')}}}">about</a>
+    @dump($url2)
+    <h4>45 хелпер asset</h4>
+    <link rel="stylesheet" href="{{asset('css/app.css')}}">
+    <script src="{{asset('js/app.js')}}"></script>
+    <img src="{{asset('images/nagiev.jpg')}}" alt="logo">
+    <h4>47 Текущий url laravel</h4>
+    @dump($current)
+    @dump($fullUrl)
+    <h4>48 предыдущий url laravel</h4>
+    @dump($previous)
+    <a href="{{url()->previous()}}">back</a>
+    <h4>49 практика по url</h4>
+    <p>№1</p>
+    @foreach ($posts as $post)
+        <div>
+            <h2>{{ $post->title }}</h2>
+            <a href="{{ route('posts.show', ['id' => $post->id]) }}">Подробнее</a>
+        </div>
+    @endforeach
+    <p>№3</p>
+    <nav>
+        <ul>
+            <li><a href="{{ route('home') }}">Главная</a></li>
+            <li><a href="{{ route('about') }}">О нас</a></li>
+            <li><a href="{{ route('contact') }}">Контакты</a></li>
+        </ul>
+    </nav>
+    <p>№4</p>
+    <img src="{{asset('images/harlamov.jpg')}}" alt="harlamov">
+    <link rel="stylesheet" href="{{asset('css/app.css')}}">
+    @if (Route::has('home'))
+        <a href="{{ route('home') }}">На главную</a>
+    @endif
+    <h4>50 Введение в Form Request в Laravel</h4>
+    <p>№1</p>
+    <p>чтобы не загромождать код и разделить ответственность</p>
+    <p>№2</p>
+    <p>форма регистрации, редактирования/создания товара</p>
+    <p>№3</p>
+    <p>в FormRequest валидация запускается сама до входа в тело действия, а не прописывается вручную</p>
+    <h4>Создание Form Request в Laravel</h4>
+    <p>созданный класс лежит по пути app/http/requests наследуется от FormRequest </p>
+    <h4>Метод rules в Form Request Laravel</h4>
+    <p>полями</p>
 </body>
 </html>

@@ -9,4 +9,10 @@ class HomeController extends Controller
     public function index(){
         return 'home';
     }
+    public function about(){
+        return 'about';
+    }
+    public function contact(){
+        return 'contact';
+    }
 }

@@ -10,7 +10,7 @@ Route::get('/', [PostController::class, 'show']);
 Route::get('/show/{id}', [PostController::class, 'showResponse']);
 
 Route::get('/post/{id}', [PostController::class, 'showId']);
-Route::get('/user/{id}', [PostController::class, 'showUser']);
+Route::get('/user/{id}', [PostController::class, 'showUser'])->name('showUser');
 
 Route::get('/show1', [PostController::class, 'show1']);
 Route::get('/show2', [PostController::class, 'show2']);
@@ -41,7 +41,7 @@ Route::get('/register-form', [PostController::class, 'registerForm']);
 Route::post('/register-form', [PostController::class, 'store']);
 Route::get('/register-success', [PostController::class, 'uspeh'])->name('register.success');
 
-Route::get('/posts', [PostController::class, 'all'])->name('blog');
+//Route::get('/posts', [PostController::class, 'all'])->name('blog');
 Route::get('/post/{id}/edit', [PostController::class, 'edit']);
 Route::post('/post/{id}/update', [PostController::class, 'update']);
 
@@ -77,5 +77,20 @@ Route::post('/main/user', [MainController::class, 'storeUser'])->name('main.user
 Route::get('/main/user/{id}/edit', [MainController::class, 'edit'])->name('main.user.edit');
 Route::post('/main/user/{id}/update', [MainController::class, 'updateUser'])->name('main.user.update');;
 Route::delete('/main/user/{id}/delete', [MainController::class, 'destroyUser'])->name('main.user.delete');
+
+// 40 именованные маршруты
+Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
+Route::get('/posts/{id}', [PostController::class, 'showId'])->name('posts.show');
+//1
+Route::get('/employees')->name('employees');
+Route::get('/employees/{slug}')->name('employees.slug');
+//2
+Route::get('/about', [HomeController::class, 'about'])->name('about');
+//41 helper
+Route::get('/home', [HomeController::class, 'index'])->name('home');
+// 42 проверка имени маршрута
+Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
+//43
+Route::get('/worker/{slug}', [PostController::class, 'showWorker'])->name('worker.show');
 
 

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Worker;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
@@ -57,9 +59,45 @@ class MainController extends Controller
         // return redirect('/main')
         session()->flash('status', 'Done');
 
+        $url =route('home');
+
+        //42 проверка имени маршрута
+        /*
+        if (Route::has('contact')){
+            dump(route('contact'));
+        }
+        */
+        $contactUrl = Route::has('contact') ? route('contact') : null;
+        //43
+        $workers = Worker::all();
+        //44
+        $url1 = url('/posts');
+        $url2 = url('/workers');
+
+        //47
+        $current = url()->current();
+        $fullUrl = url()->full();
+        //48
+        $previous = url()->previous();
+
+        // 49
+
+        if (Route::has('home')) {
+            $homeUrl = route('home');
+        }
+
         //31 Куки, представления и заголовки в Laravel
         return response()
             ->view('main', compact(
+                'homeUrl',
+                'previous',
+                'fullUrl',
+                'current',
+                'url2',
+                'url1',
+                'workers',
+                'contactUrl',
+                'url',
                 'users',
                 'posts',
                 'value',
